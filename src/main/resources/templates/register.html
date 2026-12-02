@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head}"></head>
+<body><header th:replace="~{fragments/navbar :: navbar}"></header><main id="main-content">
+    <h1>Регистрация</h1><form th:action="@{/users/register}" th:object="${userRegistrationDto}" method="post">
+    <p th:if="${#fields.hasGlobalErrors()}" th:each="error : ${#fields.globalErrors()}" th:text="${error}" role="alert"></p>
+    <label for="username">Имя пользователя</label><input th:field="*{username}" autocomplete="username"><p th:errors="*{username}"></p>
+    <label for="fullname">Полное имя</label><input th:field="*{fullname}" autocomplete="name"><p th:errors="*{fullname}"></p>
+    <label for="email">Электронная почта</label><input th:field="*{email}" type="email" autocomplete="email"><p th:errors="*{email}"></p>
+    <label for="age">Возраст</label><input th:field="*{age}" type="text" inputmode="numeric"><p th:errors="*{age}"></p>
+    <label for="password">Пароль</label><input th:field="*{password}" type="password" autocomplete="new-password"><p th:errors="*{password}"></p>
+    <p>От 15 до 64 символов, не более 72 байт UTF-8. Кириллица обычно занимает два байта на букву.</p>
+    <label for="confirmPassword">Повтор пароля</label><input th:field="*{confirmPassword}" type="password" autocomplete="new-password"><p th:errors="*{confirmPassword}"></p>
+    <button type="submit">Создать учётную запись</button></form>
+</main></body></html>

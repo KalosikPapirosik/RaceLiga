@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head}"></head>
+<body><header th:replace="~{fragments/navbar :: navbar}"></header><main id="main-content">
+    <h1>Профиль</h1><dl><dt>Имя пользователя</dt><dd th:text="${user.username}"></dd>
+    <dt>Полное имя</dt><dd th:text="${user.fullName}"></dd><dt>Электронная почта</dt><dd th:text="${user.email}"></dd>
+    <dt>Возраст</dt><dd th:text="${user.age}"></dd></dl>
+</main></body></html>
