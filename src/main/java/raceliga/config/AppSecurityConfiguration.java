@@ -21,14 +21,14 @@ public class AppSecurityConfiguration {
         http.authorizeHttpRequests(authorize -> authorize
                         .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                         .requestMatchers("/css/**", "/favicon.ico", "/error").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/companies/add", "/companies/*/edit").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.GET, "/employees/add").hasAnyRole("MODERATOR", "ADMIN")
-                        .requestMatchers(HttpMethod.POST, "/companies", "/companies/*", "/companies/*/delete").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.POST, "/employees/add").hasAnyRole("MODERATOR", "ADMIN")
-                        .requestMatchers(HttpMethod.POST, "/api/companies").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.PUT, "/api/companies/**").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.DELETE, "/api/companies/**").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.GET, "/", "/companies/**", "/employees/**", "/api/companies/**",
+                        .requestMatchers(HttpMethod.GET, "/races/add", "/races/*/edit").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.GET, "/racers/add").hasAnyRole("MODERATOR", "ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/races", "/races/*", "/races/*/delete").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/racers/add").hasAnyRole("MODERATOR", "ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/api/races").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PUT, "/api/races/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.DELETE, "/api/races/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.GET, "/", "/races/**", "/racers/**", "/api/races/**",
                                 "/users/login", "/users/register", "/api/csrf").permitAll()
                         .requestMatchers(HttpMethod.POST, "/users/register").permitAll()
                         .requestMatchers(HttpMethod.GET, "/users/profile").authenticated()

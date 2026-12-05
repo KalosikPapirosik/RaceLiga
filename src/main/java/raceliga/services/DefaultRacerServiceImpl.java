@@ -1,5 +1,6 @@
 package raceliga.services;
 
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import raceliga.dto.AddRacerDto;
@@ -30,6 +31,7 @@ public class DefaultRacerServiceImpl implements RacerService{
     }
 
     @Override
+    @PreAuthorize("hasAnyRole('ADMIN', 'MODERATOR')")
     @Transactional
     public void addRacer(AddRacerDto form) {
         String raceSessionName = form.getRaceName();

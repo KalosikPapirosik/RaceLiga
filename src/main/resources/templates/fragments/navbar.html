@@ -1,7 +1,13 @@
-<header th:fragment="navbar" xmlns:th="http://www.thymeleaf.org">
+<header th:fragment="navbar" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.w3.org/1999/xhtml">
     <a class="skip-link" href="#main-content">Перейти к содержимому</a>
     <nav aria-label="Основная навигация">
         <a th:href="@{/}">Главная</a>
         <a th:href="@{/races}">Доступные гонки</a>
+        <a sec:authorize="isAnonymous()" th:href="@{/users/login}">Войти</a>
+        <a sec:authorize="isAnonymous()" th:href="@{/users/register}">Регистрация</a>
+        <a sec:authorize="isAuthenticated()" th:href="@{/users/profile}">Профиль</a>
+        <form sec:authorize="isAuthenticated()" th:action="@{/users/logout}" method="post">
+            <button type="submit">Выйти</button>
+        </form>
     </nav>
 </header>

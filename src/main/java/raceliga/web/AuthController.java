@@ -26,7 +26,8 @@ public class AuthController {
     public UserRegistrationDto registrationForm() {return new UserRegistrationDto(); }
 
     @GetMapping("/register")
-    public String registerForm() {
+    public String registerForm(Model model) {
+        model.addAttribute("userRegistrationDto", new UserRegistrationDto());
         return "register";
     }
 
@@ -35,22 +36,22 @@ public class AuthController {
             @Valid @ModelAttribute("userRegistrationDto") UserRegistrationDto form,
             BindingResult bindingResult,
             RedirectAttributes redirectAttributes
-    ){
-        if (bindingResult.hasErrors()){
+    ) {
+        if (bindingResult.hasErrors()) {
             return "register";
         }
 
         try {
             authService.register(form);
-        } catch (RegistrationConflictException e) {
+        } catch (RegistrationConflictException exception) {
             bindingResult.rejectValue(
-                    e.getField(),
+                    exception.getField(),
                     "registration.conflict",
-                    e.getMessage()
+                    exception.getMessage()
             );
             return "register";
-        } catch (DataIntegrityViolationException exception){
-            bindingResult.reject("registration.conflict", "Учетная запись не создана, данные уже используются");
+        } catch (DataIntegrityViolationException exception) {
+            bindingResult.reject("registration.conflict", "Учётная запись не создана: данные уже используются");
             return "register";
         }
 

@@ -6,8 +6,11 @@
 <main id="main-content" class="container">
     <h1>Гонки</h1>
     <p>Каталог гонок учебного приложения.</p>
+    <p class="notice" role="status" th:if="${successMessage}" th:text="${successMessage}">
+        Гонщик сохранен.
+    </p>
 
-    <p><a th:href="@{/races/add}">Добавить гонку</a></p>
+    <p xmlns:sec="http://www.thymeleaf.org/extras/spring-security" sec:authorize="hasRole('ADMIN')"><a th:href="@{/races/add}">Добавить гонку</a></p>
 
     <div class="grid" th:if="${!#lists.isEmpty(racesInfos)}">
         <article class="card" th:each="raceSessionSummary : ${racesInfos}">

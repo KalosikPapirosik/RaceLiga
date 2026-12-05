@@ -7,7 +7,7 @@
 <h1>Гонщики</h1>
     <p class="notice" role="status" th:if="${successMessage}" th:text="${successMessage}"></p>
 
-    <p><a th:href="@{/racers/add}">Добавить гонщика</a></p>
+    <p xmlns:sec="http://www.thymeleaf.org/extras/spring-security" sec:authorize="hasAnyRole('ADMIN', 'MODERATOR')"><a th:href="@{/racers/add}">Добавить гонщика</a></p>
 
     <div class="grid" th:if="${!#lists.isEmpty(racers)}">
         <article class="card" th:each="racer : ${racers}">

@@ -19,12 +19,6 @@ CREATE TABLE users (
     CONSTRAINT chk_user_age CHECK (age BETWEEN 14 AND 150)
 );
 
-CREATE TABLE users_roles (
-    user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-    role_id UUID NOT NULL REFERENCES roles(id) ON DELETE CASCADE,
-    PRIMARY KEY (user_id, role_id)
-);
-
 CREATE UNIQUE INDEX uk_user_username ON users (lower(username));
 CREATE UNIQUE INDEX uk_user_email ON users (lower(email));
 

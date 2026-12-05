@@ -1,0 +1,6 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Запрос не выполнен</title></head>
+<body><h1>Запрос не выполнен</h1><p>Код ответа: <span th:text="${status}">500</span></p>
+<p>Проверьте адрес и введённые данные. Если ошибка повторяется, сообщите преподавателю.</p>
+<a th:href="@{/races}">К гонкам</a></body></html>
