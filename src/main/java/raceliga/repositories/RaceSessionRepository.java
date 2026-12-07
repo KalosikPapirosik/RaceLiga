@@ -8,7 +8,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface RaceSessionRepository extends JpaRepository<RaceSession, UUID> {
-    Optional<RaceSession> findByName(String name);
+    Optional<RaceSession> findByNameIgnoreCase(String name);
 
     boolean existsByNameIgnoreCase(String name);
 

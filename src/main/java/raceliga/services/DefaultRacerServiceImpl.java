@@ -40,7 +40,7 @@ public class DefaultRacerServiceImpl implements RacerService{
         } else if (!raceSessionRepository.existsByNameIgnoreCase(form.getRaceName().trim())) {
             throw new RaceSessionNotFoundException(form.getRaceName().trim());
         }
-        RaceSession raceSession =raceSessionRepository.findByName(raceSessionName).orElseThrow(() -> new RaceSessionNotFoundException(raceSessionName));
+        RaceSession raceSession =raceSessionRepository.findByNameIgnoreCase(raceSessionName).orElseThrow(() -> new RaceSessionNotFoundException(raceSessionName));
         Racer racer = new Racer();
         racer.setBirthDate(form.getBirthDate());
         racer.setFirstName(form.getFirstName());

@@ -10,6 +10,8 @@ CREATE TABLE races (
     updated_at TIMESTAMP WITH TIME ZONE NOT NULL
 );
 
+CREATE UNIQUE INDEX uk_race_name_lower ON races (lower(name));
+
 CREATE TABLE racers (
     id UUID PRIMARY KEY,
     first_name VARCHAR(100) NOT NULL,

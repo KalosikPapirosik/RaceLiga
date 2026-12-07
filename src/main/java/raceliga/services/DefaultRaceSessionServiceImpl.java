@@ -1,9 +1,7 @@
 package raceliga.services;
 
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -11,6 +9,7 @@ import raceliga.dto.AddRaceSessionDTO;
 import raceliga.model.RaceSessionSummary;
 import raceliga.models.entities.RaceSession;
 import raceliga.repositories.RaceSessionRepository;
+import raceliga.services.exceptions.RaceSessionAlreadyExistsException;
 import raceliga.services.exceptions.RaceSessionNotFoundException;
 
 import java.util.List;
@@ -50,7 +49,7 @@ public class DefaultRaceSessionServiceImpl implements RaceSessionService {
         List<RaceSession> list = raceSessionRepository.findAll();
         String normalizedName = form.getName().trim();
         if(raceSessionRepository.existsByNameIgnoreCase(normalizedName)){
-            throw new IllegalArgumentException("Гонка с таким названием существует");
+            throw new RaceSessionAlreadyExistsException(form.getName());
         }
         RaceSession raceSession = new RaceSession();
         copyField(form, raceSession);
@@ -77,7 +76,7 @@ public class DefaultRaceSessionServiceImpl implements RaceSessionService {
         RaceSession raceSession = findByName(raceName);
         String normalizedName = form.getName().trim();
         if(raceSessionRepository.existsByNameIgnoreCase(normalizedName) && !raceSession.getName().equalsIgnoreCase(normalizedName) ){
-            throw new IllegalArgumentException("Гонка с таким названием существует");
+            throw new RaceSessionAlreadyExistsException(raceName);
         }
         copyField(form, raceSession);
         raceSessionRepository.flush();
@@ -92,7 +91,7 @@ public class DefaultRaceSessionServiceImpl implements RaceSessionService {
     }
 
     private RaceSession findByName(String name){
-        return raceSessionRepository.findByName(name).orElseThrow(() -> new RaceSessionNotFoundException(name));
+        return raceSessionRepository.findByNameIgnoreCase(name).orElseThrow(() -> new RaceSessionNotFoundException(name));
     }
 
     @Override
@@ -115,7 +114,7 @@ public class DefaultRaceSessionServiceImpl implements RaceSessionService {
         String newName = raceSessionDTO.getName().trim();
         if (!raceSession.getName().equalsIgnoreCase(newName)
                 && raceSessionRepository.existsByNameIgnoreCase(newName)) {
-            throw new IllegalArgumentException("Гонка с таким названием существует");
+            throw new RaceSessionAlreadyExistsException(newName);
         }
         copyField(raceSessionDTO, raceSession);
         raceSessionRepository.flush();
